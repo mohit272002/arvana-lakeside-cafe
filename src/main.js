@@ -89,6 +89,8 @@ function setupCategories() {
 
 function setupGallery() {
   const galleryGrid = document.querySelector("#gallery-grid");
+  const columnImageSizes = "(max-width: 339px) calc(100vw - 46px), (max-width: 599px) calc((100vw - 56px) / 2), (max-width: 680px) calc((100vw - 62px) / 2), (max-width: 1023px) calc((88vw - 16px) / 2), (max-width: 1318px) calc((88vw - 32px) / 3), 376px";
+  const spanningImageSizes = "(max-width: 680px) calc(100vw - 46px), (max-width: 1318px) 88vw, 1160px";
   const responsiveWidths = (photo) => {
     const sizes = photo.width > 960 ? [480, 960] : photo.width > 800 ? [480, 800] : [480];
     return [...sizes, photo.width].filter((width, index, list) => width <= photo.width && list.indexOf(width) === index);
@@ -100,26 +102,58 @@ function setupGallery() {
         : photo.src.replace(/\.webp$/, `-${width}.${extension}`);
       return `${path} ${width}w`;
     }).join(", ");
-  galleryGrid.innerHTML = gallery.map((photo, index) => {
+  galleryGrid.innerHTML = gallery.map((photo) => {
     const caption = photo.caption ? `<span class="gallery-label">${escapeHtml(photo.caption)}</span>` : "";
     const title = photo.caption || photo.alt;
     const focus = photo.focus || "50% 50%";
     const placeholder = photo.src.replace(/\.webp$/, "-blur.webp");
-    const ratio = `${photo.width} / ${photo.height}`;
-    const imageSizes = index === 0
-      ? "(max-width: 680px) calc(100vw - 46px), (max-width: 1023px) 88vw, (min-width: 1320px) 376px, (min-width: 1024px) calc(29.33vw - 10.67px)"
-      : "(max-width: 1023px) 48vw, (min-width: 1320px) 376px, (min-width: 1024px) calc(29.33vw - 10.67px)";
-    return `<button class="gallery-item gallery-${escapeHtml(photo.orientation)}${index === 0 ? " gallery-featured" : ""} reveal" type="button" data-image="${escapeHtml(photo.src)}" data-alt="${escapeHtml(photo.alt)}" data-caption="${escapeHtml(photo.caption || "")}" data-width="${photo.width}" data-height="${photo.height}" data-focus="${escapeHtml(focus)}" data-srcset="${escapeHtml(srcset(photo, "webp"))}" data-fallback-srcset="${escapeHtml(srcset(photo, "jpg"))}" aria-label="View image: ${escapeHtml(title)}">
-      <picture class="gallery-image-shell image-shell" style="--image-ratio: ${ratio}; --image-focus: ${escapeHtml(focus)}; --placeholder-image: url('${escapeHtml(placeholder)}')">
-        <source type="image/webp" srcset="${escapeHtml(srcset(photo, "webp"))}" sizes="${imageSizes}" />
-        <img class="gallery-art progressive-image" src="${escapeHtml(photo.src.replace(/\.webp$/, ".jpg"))}" srcset="${escapeHtml(srcset(photo, "jpg"))}" sizes="${imageSizes}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async" />
+    return `<button class="gallery-item gallery-${escapeHtml(photo.orientation)} reveal" type="button" data-image="${escapeHtml(photo.src)}" data-alt="${escapeHtml(photo.alt)}" data-caption="${escapeHtml(photo.caption || "")}" data-width="${photo.width}" data-height="${photo.height}" data-focus="${escapeHtml(focus)}" data-srcset="${escapeHtml(srcset(photo, "webp"))}" data-fallback-srcset="${escapeHtml(srcset(photo, "jpg"))}" aria-label="View image: ${escapeHtml(title)}">
+      <picture class="gallery-image-shell image-shell" style="--image-focus: ${escapeHtml(focus)}; --placeholder-image: url('${escapeHtml(placeholder)}')">
+        <source type="image/webp" srcset="${escapeHtml(srcset(photo, "webp"))}" sizes="${columnImageSizes}" />
+        <img class="gallery-art progressive-image" src="${escapeHtml(photo.src.replace(/\.webp$/, ".jpg"))}" srcset="${escapeHtml(srcset(photo, "jpg"))}" sizes="${columnImageSizes}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async" />
       </picture>
       ${caption}
     </button>`;
   }).join("");
+  const updateGalleryLayout = () => {
+    const items = [...galleryGrid.querySelectorAll(".gallery-item")];
+    const columns = window.matchMedia("(min-width: 1024px)").matches
+      ? 3
+      : window.matchMedia("(max-width: 339px)").matches ? 1 : 2;
+    const remainder = items.length % columns;
+    const gap = Number.parseFloat(window.getComputedStyle(galleryGrid).columnGap);
+    const columnWidth = (galleryGrid.clientWidth - gap * (columns - 1)) / columns;
+    const tileRatio = window.matchMedia("(max-width: 599px)").matches ? 1 : 4 / 3;
+
+    items.forEach((item) => {
+      item.style.gridColumn = "";
+      item.style.height = "";
+      item.classList.remove("gallery-spanning");
+      item.querySelector(".gallery-art").sizes = columnImageSizes;
+      item.querySelector("source").sizes = columnImageSizes;
+    });
+
+    if (!remainder || !items.length) return;
+
+    const lastItem = items[items.length - 1];
+    lastItem.classList.add("gallery-spanning");
+    lastItem.style.gridColumn = `span ${columns - remainder + 1}`;
+    lastItem.style.height = `${columnWidth / tileRatio}px`;
+    lastItem.querySelector(".gallery-art").sizes = spanningImageSizes;
+    lastItem.querySelector("source").sizes = spanningImageSizes;
+  };
+  updateGalleryLayout();
+
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(updateGalleryLayout);
+  }, { passive: true });
+
   galleryGrid.addEventListener("error", (event) => {
     if (event.target instanceof HTMLImageElement && event.target.matches(".gallery-art")) {
       event.target.closest(".gallery-item")?.remove();
+      updateGalleryLayout();
     }
   }, true);
 
