@@ -1,5 +1,6 @@
 import menuData from "../data/menu.json" with { type: "json" };
 import galleryData from "../data/gallery.json" with { type: "json" };
+import QRCode from "qrcode";
 
 function initialize() {
 const config = window.ARVANA_CONFIG;
@@ -292,26 +293,18 @@ renderMenu();
 setupInteractions();
 observeReveals();
 const qrBox = document.querySelector("#qr-code");
-if (window.QRCode) {
-  new window.QRCode(qrBox, {
-    text: config.mapUrl,
-    width: 82,
-    height: 82,
-    colorDark: "#253627",
-    colorLight: "#f8f2e7",
-    correctLevel: window.QRCode.CorrectLevel.M,
-  });
-  const qrImage = qrBox.querySelector("img");
-  if (qrImage) qrImage.alt = "Scan to open Google Maps directions to ARVANA";
-  const qrCanvas = qrBox.querySelector("canvas");
-  if (qrCanvas) {
-    qrCanvas.setAttribute("role", "img");
-    qrCanvas.setAttribute("aria-label", "Scan to open Google Maps directions to ARVANA");
-  }
-} else {
+const qrCanvas = document.createElement("canvas");
+QRCode.toCanvas(qrCanvas, config.mapUrl, {
+  width: 82,
+  color: { dark: "#253627", light: "#f8f2e7" },
+  errorCorrectionLevel: "M",
+}).then(() => {
+  qrCanvas.setAttribute("role", "img");
+  qrCanvas.setAttribute("aria-label", "Scan to open Google Maps directions to ARVANA");
+  qrBox.replaceChildren(qrCanvas);
+}).catch((error) => {
   qrBox.textContent = "QR code unavailable";
-  console.error("Could not generate the directions QR code: QRCode.js did not load.");
+  console.error("Could not generate the directions QR code:", error);
+});
 }
-}
-
 initialize();
