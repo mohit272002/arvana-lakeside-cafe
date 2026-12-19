@@ -1,0 +1,65 @@
+[
+  {
+    "src": "/images/gallery/terrace-white-ducks.webp",
+    "alt": "Lakeside terrace with rattan chairs, candle lanterns and white ducks swimming on the lake at sunset",
+    "caption": "Ducks on the lake, tables by the water",
+    "orientation": "landscape",
+    "focus": "62% 55%",
+    "width": 1344,
+    "height": 756
+  },
+  {
+    "src": "/images/gallery/garden-pathway.webp",
+    "alt": "Stone pathway lined with ferns and lanterns leading to the lakeside deck",
+    "caption": "The path to the water",
+    "orientation": "portrait",
+    "focus": "50% 40%",
+    "width": 895,
+    "height": 1120
+  },
+  {
+    "src": "/images/gallery/candle-table-closeup.webp",
+    "alt": "A glowing candle lantern on a wooden table with the lake behind",
+    "caption": "Candlelit evenings",
+    "orientation": "square",
+    "focus": "66% 60%",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "src": "/images/gallery/cold-drinks.webp",
+    "alt": "Mint mojito, blue lagoon and chocolate shake on a rattan table by the lake",
+    "caption": "Cool drinks, warm light",
+    "orientation": "square",
+    "focus": "50% 65%",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "src": "/images/gallery/hero-lake-sunset.webp",
+    "alt": "Sun setting over a calm lake seen from the wooden deck at ARVANA",
+    "caption": "Golden hour by the lake",
+    "orientation": "landscape",
+    "focus": "58% 40%",
+    "width": 1344,
+    "height": 756
+  },
+  {
+    "src": "/images/gallery/night-ambience.webp",
+    "alt": "Lakeside terrace at dusk with string lights and candle lanterns",
+    "caption": "Dusk on the terrace",
+    "orientation": "landscape",
+    "focus": "50% 40%",
+    "width": 1344,
+    "height": 756
+  },
+  {
+    "src": "/images/gallery/interior-glass-dining.webp",
+    "alt": "Glass-walled dining room with rattan chairs and a lake view at sunset",
+    "caption": "Dine with a view",
+    "orientation": "landscape",
+    "focus": "60% 50%",
+    "width": 1344,
+    "height": 756
+  }
+]
