@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#df9c71"/><stop offset=".46" stop-color="#f0c69d"/><stop offset="1" stop-color="#83927b"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#778b76"/><stop offset="1" stop-color="#263d32"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#f8d7a8" stop-opacity=".85"/><stop offset="1" stop-color="#f8d7a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="610" fill="url(#sky)"/><circle cx="1120" cy="350" r="250" fill="url(#sun)"/><circle cx="1120" cy="350" r="72" fill="#f3d9ad"/>
+  <path d="M0 575Q220 525 420 573t400 0 400 0 380 4v425H0Z" fill="#586b57"/>
+  <path d="M0 620q200-38 400 0t400 0 400 0 400 0v380H0Z" fill="url(#water)"/>
+  <path d="M1040 620h160l-45 380h-55Zm-30 70h210m-220 68h230m-240 72h250m-260 76h270m-280 72h290" stroke="#e0b989" stroke-opacity=".3" stroke-width="9"/>
+  <path d="M0 510Q150 425 280 520q80-130 180 0 120-90 230 15" fill="#324b39"/><path d="M1230 535q115-130 200-6 80-120 170-9v98h-370Z" fill="#354d39"/>
+  <g fill="#203b2c"><path d="M180 555 228 300l52 255Z"/><path d="M135 470q93-133 184 0Z"/><path d="M1410 572 1450 340l48 232Z"/><path d="M1370 485q80-132 161 0Z"/></g>
+</svg>
