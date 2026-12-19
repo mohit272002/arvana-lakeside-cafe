@@ -158,8 +158,8 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .gallery-label { position: absolute; z-index: 3; left: 18px; right: 12px; bottom: 15px; color: var(--cream); font: italic 500 18px/1.1 var(--serif); text-shadow: 0 2px 12px rgba(0, 0, 0, .45); opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
 .gallery-item:hover .gallery-label, .gallery-item:focus-visible .gallery-label { opacity: 1; transform: none; }
 
-@media (max-width: 1023px) {
-  isit-section { position: relative; isolation: isolate; overflow: hidden; padding-top: 110px; padding-bottom: 112px; background: var(--forest); }
+
+  .visit-section { position: relative; isolation: isolate; overflow: hidden; padding-top: 110px; padding-bottom: 112px; background: var(--forest); }
 .visit-background { position: absolute; inset: 0; z-index: -2; }
 .visit-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: sepia(.04); }
 .visit-section::before { position: absolute; z-index: -1; content: ""; inset: 0; background: linear-gradient(120deg, rgba(12, 33, 24, .79), rgba(16, 41, 29, .75) 52%, rgba(13, 35, 25, .8)); }
