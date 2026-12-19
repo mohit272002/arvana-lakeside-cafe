@@ -106,10 +106,13 @@ function setupGallery() {
     const focus = photo.focus || "50% 50%";
     const placeholder = photo.src.replace(/\.webp$/, "-blur.webp");
     const ratio = `${photo.width} / ${photo.height}`;
+    const imageSizes = index === 0
+      ? "(max-width: 680px) calc(100vw - 46px), (max-width: 1023px) 88vw, (min-width: 1320px) 376px, (min-width: 1024px) calc(29.33vw - 10.67px)"
+      : "(max-width: 1023px) 48vw, (min-width: 1320px) 376px, (min-width: 1024px) calc(29.33vw - 10.67px)";
     return `<button class="gallery-item gallery-${escapeHtml(photo.orientation)}${index === 0 ? " gallery-featured" : ""} reveal" type="button" data-image="${escapeHtml(photo.src)}" data-alt="${escapeHtml(photo.alt)}" data-caption="${escapeHtml(photo.caption || "")}" data-width="${photo.width}" data-height="${photo.height}" data-focus="${escapeHtml(focus)}" data-srcset="${escapeHtml(srcset(photo, "webp"))}" data-fallback-srcset="${escapeHtml(srcset(photo, "jpg"))}" aria-label="View image: ${escapeHtml(title)}">
       <picture class="gallery-image-shell image-shell" style="--image-ratio: ${ratio}; --image-focus: ${escapeHtml(focus)}; --placeholder-image: url('${escapeHtml(placeholder)}')">
-        <source type="image/webp" srcset="${escapeHtml(srcset(photo, "webp"))}" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 33vw" />
-        <img class="gallery-art progressive-image" src="${escapeHtml(photo.src.replace(/\.webp$/, ".jpg"))}" srcset="${escapeHtml(srcset(photo, "jpg"))}" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 33vw" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async" />
+        <source type="image/webp" srcset="${escapeHtml(srcset(photo, "webp"))}" sizes="${imageSizes}" />
+        <img class="gallery-art progressive-image" src="${escapeHtml(photo.src.replace(/\.webp$/, ".jpg"))}" srcset="${escapeHtml(srcset(photo, "jpg"))}" sizes="${imageSizes}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async" />
       </picture>
       ${caption}
     </button>`;
