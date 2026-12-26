@@ -1,61 +1,37 @@
 [
   {
+    "id": "hot-brews",
+    "name": "Hot Brews",
+    "icon": "☕",
+    "items": [
+      { "name": "Arvana Soothing Tea (Regular)", "price": 25, "available": true, "diet": "veg" },
+      { "name": "Arvana Soothing Tea (Large)", "price": 40, "available": true, "diet": "veg" },
+      { "name": "Honey Lemon Tea", "price": 30, "available": true, "diet": "veg" },
+      { "name": "Lemongrass Tea", "price": 39, "available": true, "diet": "veg" },
+      { "name": "Black Tea", "price": 19, "available": true, "diet": "veg" }
+    ]
+  },
+  {
     "id": "hot-beverages",
     "name": "Hot Beverages",
     "icon": "☕",
-    "groups": [
-      {
-        "name": "Tea",
-        "items": [
-          { "name": "Black Tea", "price": null, "available": true, "diet": "veg" },
-          { "name": "Lemon Tea", "price": null, "available": true, "diet": "veg" },
-          { "name": "Green Tea", "price": null, "available": true, "diet": "veg" }
-        ]
-      },
-      {
-        "name": "Hot Coffee",
-        "items": [
-          { "name": "Black Coffee", "price": null, "available": true, "diet": "veg" },
-          { "name": "Cappuccino", "price": null, "available": true, "diet": "veg" },
-          { "name": "Vanilla Hot Coffee", "price": null, "available": true, "diet": "veg" },
-          { "name": "Espresso", "price": null, "available": true, "diet": "veg" },
-          { "name": "Americano", "price": null, "available": true, "diet": "veg" },
-          { "name": "Filter Coffee", "price": null, "available": true, "diet": "veg" }
-        ]
-      },
-      {
-        "name": "Hot Chocolate & Malt",
-        "items": [
-          { "name": "Hot Chocolate", "price": null, "available": true, "diet": "veg" },
-          { "name": "Bournvita", "price": null, "available": true, "diet": "veg" }
-        ]
-      }
+    "items": [
+      { "name": "Classic Hot Coffee", "price": 40, "available": true, "diet": "veg" },
+      { "name": "Vanilla / Hazelnut Hot Coffee", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Bournvita", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Hot Chocolate", "price": 129, "available": true, "diet": "veg" },
+      { "name": "Black Coffee", "price": 29, "available": true, "diet": "veg" }
     ]
   },
   {
-    "id": "cold-coffee",
-    "name": "Cold Coffee",
+    "id": "cold-coffee-coolers",
+    "name": "Cold Coffee & Coolers",
     "icon": "❄",
     "items": [
-      { "name": "Signature Cold Coffee", "price": null, "available": true, "diet": "veg" },
-      { "name": "Classic Cold Coffee", "price": null, "available": true, "diet": "veg" },
-      { "name": "Hazelnut Cold Coffee", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cold Coco", "price": null, "available": true, "diet": "veg" },
-      { "name": "Iced Latte", "price": null, "available": true, "diet": "veg" }
-    ]
-  },
-  {
-    "id": "coolers-refreshers",
-    "name": "Coolers & Refreshers",
-    "icon": "❋",
-    "items": [
-      { "name": "Mint Mojito", "price": null, "available": true, "diet": "veg" },
-      { "name": "Blue Lagoon", "price": null, "available": true, "diet": "veg" },
-      { "name": "Orange Cooler", "price": null, "available": true, "diet": "veg" },
-      { "name": "Strawberry Mojito", "price": null, "available": true, "diet": "veg" },
-      { "name": "Watermelon Cooler", "price": null, "available": true, "diet": "veg" },
-      { "name": "Iced Tea", "price": null, "available": true, "diet": "veg" },
-      { "name": "Diet Coke", "price": null, "available": true, "diet": "veg" }
+      { "name": "Classic Cold Coffee", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Hazelnut Cold Coffee", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Cold Coco", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Lemon Iced Tea", "price": 79, "available": true, "diet": "veg" }
     ]
   },
   {
@@ -63,13 +39,11 @@
     "name": "Shakes",
     "icon": "♧",
     "items": [
-      { "name": "Chocolate Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "Oreo Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "KitKat Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "Strawberry Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "Vanilla Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "Brownie Shake", "price": null, "available": true, "diet": "veg" },
-      { "name": "Nutella Shake", "price": null, "available": true, "diet": "veg" }
+      { "name": "Chocolate Shake", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Oreo Shake", "price": 89, "available": true, "diet": "veg" },
+      { "name": "KitKat Shake", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Bourbon Shake", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Strawberry Shake", "price": 89, "available": true, "diet": "veg" }
     ]
   },
   {
@@ -77,13 +51,10 @@
     "name": "Maggi",
     "icon": "✳",
     "items": [
-      { "name": "Plain Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Masala Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cheese Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Veg Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Schezwan Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Tandoori Maggi", "price": null, "available": true, "diet": "veg" },
-      { "name": "Egg Maggi", "price": null, "available": true, "diet": "egg" }
+      { "name": "Plain Maggi", "price": 59, "available": true, "diet": "veg" },
+      { "name": "Masala Maggi", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Cheese Maggi", "price": 79, "available": true, "diet": "veg" },
+      { "name": "Chatpata Maggi", "price": 89, "available": true, "diet": "veg" }
     ]
   },
   {
@@ -91,9 +62,8 @@
     "name": "Pasta",
     "icon": "♨",
     "items": [
-      { "name": "White Sauce Pasta", "price": null, "available": true, "diet": "veg" },
-      { "name": "Red Sauce Pasta", "price": null, "available": true, "diet": "veg" },
-      { "name": "Pink Sauce Pasta", "price": null, "available": true, "diet": "veg" }
+      { "name": "White Sauce Pasta", "price": 149, "available": true, "diet": "veg" },
+      { "name": "Pink Sauce Pasta", "price": 149, "available": true, "diet": "veg" }
     ]
   },
   {
@@ -101,38 +71,34 @@
     "name": "Burgers",
     "icon": "◉",
     "items": [
-      { "name": "Classic Veg Burger", "price": null, "available": true, "diet": "veg" },
-      { "name": "Crispy Veg Burger", "price": null, "available": true, "diet": "veg" },
-      { "name": "Paneer Burger", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cheesy Burger", "price": null, "available": true, "diet": "veg" }
+      { "name": "Veg Crispy Burger", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Paneer Spicy Burger", "price": 129, "available": true, "diet": "veg" }
     ]
   },
   {
-    "id": "sandwiches",
-    "name": "Sandwiches",
+    "id": "bun-sandwiches",
+    "name": "Bun & Sandwiches",
     "icon": "▱",
     "items": [
-      { "name": "Veg Grilled Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Tandoori Paneer Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Mexican Cheese Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Extra Cheese Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Baked Corn & Capsicum Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Baked Tandoori Paneer Sandwich", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cheese Sandwich", "price": null, "available": false, "diet": "veg" }
+      { "name": "Bread Butter Jam", "price": 79, "available": true, "diet": "veg" },
+      { "name": "Bun Maska", "price": 49, "available": true, "diet": "veg" },
+      { "name": "Bun Maska with Jam", "price": 69, "available": true, "diet": "veg" },
+      { "name": "Bun Maska with Chocolate", "price": 79, "available": true, "diet": "veg" }
     ]
   },
   {
-    "id": "bites-snacks",
-    "name": "Bites & Snacks",
+    "id": "bites-fries",
+    "name": "Bites & Fries",
     "icon": "❀",
     "items": [
-      { "name": "French Fries", "price": null, "available": true, "diet": "veg" },
-      { "name": "Peri Peri Fries", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cheese Fries", "price": null, "available": true, "diet": "veg" },
-      { "name": "Loaded Fries", "price": null, "available": true, "diet": "veg" },
-      { "name": "Nuggets", "price": null, "available": true, "diet": "veg" },
-      { "name": "Nachos", "price": null, "available": true, "diet": "veg" },
-      { "name": "Cheese Nachos", "price": null, "available": true, "diet": "veg" }
+      { "name": "Nachos with Creamy Cheese", "price": 159, "available": true, "diet": "veg" },
+      { "name": "Salted Fries", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Peri Peri Fries", "price": 89, "available": true, "diet": "veg" },
+      { "name": "Cheesy Fries", "price": 119, "available": true, "diet": "veg" },
+      { "name": "Mexican Cheesy Fries", "price": 129, "available": true, "diet": "veg" },
+      { "name": "Cheese Ball", "price": 119, "available": true, "diet": "veg" },
+      { "name": "Veg Nuggets", "price": 119, "available": true, "diet": "veg" },
+      { "name": "Cheese Pizza Fingers", "price": 119, "available": true, "diet": "veg" }
     ]
   },
   {
@@ -140,26 +106,16 @@
     "name": "Momos",
     "icon": "❋",
     "items": [
-      { "name": "Paneer Momos (Fried)", "price": null, "available": true, "diet": "veg" },
-      { "name": "Fried Veg Momos", "price": null, "available": true, "diet": "veg" },
-      { "name": "Kurkure Momos", "price": null, "available": true, "diet": "veg" },
-      { "name": "Tandoori Paneer Momos", "price": null, "available": true, "diet": "veg" },
-      { "name": "Peri Peri Momos", "price": null, "available": true, "diet": "veg" },
-      { "name": "Peri Peri Cheese Momos", "price": null, "available": true, "diet": "veg" }
+      { "name": "Paneer Kurkure Momos", "price": 139, "available": true, "diet": "veg" },
+      { "name": "Veg Momos", "price": 109, "available": true, "diet": "veg" }
     ]
   },
   {
-    "id": "breakfast",
-    "name": "Breakfast",
-    "icon": "☼",
+    "id": "add-ons",
+    "name": "Add-ons",
+    "icon": "❀",
     "items": [
-      { "name": "Bun Maska", "price": null, "available": true, "diet": "veg" },
-      { "name": "Bread Butter / Jam", "price": null, "available": true, "diet": "veg" },
-      { "name": "Bun Maska with Cheese", "price": null, "available": true, "diet": "veg" },
-      { "name": "Bun Maska with Chocolate", "price": null, "available": true, "diet": "veg" },
-      { "name": "Omelette", "price": null, "available": true, "diet": "egg" },
-      { "name": "Paneer Bhurji", "price": null, "available": true, "diet": "veg" },
-      { "name": "Egg Bhurji", "price": null, "available": true, "diet": "egg" }
+      { "name": "Extra Cheese", "price": 30, "available": true, "diet": "veg" }
     ]
   }
 ]
