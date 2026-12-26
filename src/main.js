@@ -17,7 +17,7 @@ const itemMarkup = (item) => {
     item.diet === "egg"
       ? '<span class="egg-marker" aria-label="Contains egg">E</span>'
       : '<i class="diet-dot veg-dot" aria-label="Vegetarian"></i>';
-  const price = item.price === null ? "" : `<span class="item-price">?${escapeHtml(String(item.price))}</span>`;
+  const price = item.price === null ? "" : `<span class="item-price">₹${escapeHtml(String(item.price))}</span>`;
   const leader = item.price === null ? "" : '<span class="item-leader" aria-hidden="true"></span>';
   return `<li class="menu-item">${marker}<span class="item-name">${escapeHtml(item.name)}</span>${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ""}${leader}${price}</li>`;
 };
